@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un petit truc pour toi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#6a1fb0;
+    --violet-clair:#b15cff;
+    --rose:#ff6fb5;
+    --rose-pale:#ffd6ec;
+    --fond1:#efe0ff;
+    --fond2:#ffe1f2;
+    --fond3:#e7d3ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Quicksand","Comic Sans MS","Trebuchet MS",sans-serif;
+    font-weight:500;
+    background:linear-gradient(135deg,var(--fond1),var(--fond2),var(--fond3));
+    background-size:200% 200%;
+    animation:fond 14s ease infinite;
+    color:var(--violet);
+    overflow-x:hidden;
+    text-align:center;
+    min-height:100%;
+  }
+  @keyframes fond{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+  /* petales qui tombent (dessines en CSS, sans emoji) */
+  .petale{
+    position:fixed;top:-40px;width:16px;height:16px;pointer-events:none;
+    background:var(--rose);
+    border-radius:50% 0 50% 50%;
+    animation:chute linear infinite;z-index:0;opacity:.8;
+  }
+  @keyframes chute{
+    0%{transform:translateY(-10vh) rotate(0deg);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+  }
+
+  .wrap{position:relative;z-index:2;padding:40px 18px 80px;max-width:680px;margin:0 auto;}
+
+  h1{
+    font-family:"Pacifico",cursive;
+    font-size:3rem;line-height:1.15;
+    margin:10px 0 10px;
+    color:var(--violet);
+    text-shadow:3px 3px 0 #fff,5px 5px 0 rgba(177,92,255,.25);
+    animation:titre 3s ease-in-out infinite;
+  }
+  @keyframes titre{0%,100%{transform:rotate(-2deg) scale(1);}50%{transform:rotate(2deg) scale(1.04);}}
+  .sous{
+    display:inline-block;font-size:.95rem;color:#fff;font-weight:700;
+    background:linear-gradient(135deg,var(--violet),var(--rose));
+    padding:7px 18px;border-radius:30px;margin-bottom:26px;
+    box-shadow:0 6px 16px rgba(123,44,191,.3);letter-spacing:.5px;
+  }
+
+  /* Cinnamoroll en CSS pur */
+  .kitty{position:relative;width:240px;height:185px;margin:10px auto 24px;animation:flotte 3s ease-in-out infinite;}
+  .kitty::after{
+    content:"";position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);
+    width:250px;height:250px;border-radius:50%;z-index:-1;
+    background:radial-gradient(circle,rgba(255,111,181,.45),rgba(177,92,255,.15) 55%,transparent 70%);
+    animation:halo 3s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8;}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1;}}
+  @keyframes flotte{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .tete{
+    position:absolute;left:60px;top:30px;width:120px;height:108px;z-index:2;
+    background:#fff;border:3px solid #c7d2f0;border-radius:50%;
+  }
+  /* longues oreilles tombantes */
+  .oreille{position:absolute;top:42px;width:46px;height:88px;background:#fff;border:3px solid #c7d2f0;z-index:1;}
+  .oreille.g{left:26px;border-radius:60% 40% 50% 50%/70% 70% 40% 30%;transform:rotate(18deg);animation:oreilleG 4s ease-in-out infinite;}
+  .oreille.d{right:26px;border-radius:40% 60% 50% 50%/70% 70% 30% 40%;transform:rotate(-18deg);animation:oreilleD 4s ease-in-out infinite;}
+  @keyframes oreilleG{0%,100%{transform:rotate(18deg);}50%{transform:rotate(24deg);}}
+  @keyframes oreilleD{0%,100%{transform:rotate(-18deg);}50%{transform:rotate(-24deg);}}
+  /* houppette sur la tete */
+  .houppette{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:30px;height:26px;background:#fff;border:3px solid #c7d2f0;border-radius:60% 60% 40% 40%;z-index:1;}
+  .oeil{position:absolute;top:58px;width:14px;height:20px;background:#5b6b8c;border-radius:50%;z-index:3;}
+  .oeil.g{left:92px;}.oeil.d{right:92px;}
+  .oeil::after{content:"";position:absolute;top:3px;left:3px;width:5px;height:6px;background:#fff;border-radius:50%;}
+  .joue{position:absolute;top:80px;width:18px;height:11px;background:#ffc0dd;border-radius:50%;z-index:3;opacity:.85;}
+  .joue.g{left:78px;}.joue.d{right:78px;}
+  .nez{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:11px;height:8px;background:#f4a8c4;border-radius:50%;z-index:3;}
+  .bouche{position:absolute;top:84px;left:50%;transform:translateX(-50%);width:14px;height:7px;border:2px solid #5b6b8c;border-top:none;border-radius:0 0 14px 14px;z-index:3;}
+
+  /* petit lys dessine en CSS */
+  .fleur-deco{display:flex;justify-content:center;gap:30px;margin:18px 0;}
+  .lys{position:relative;width:40px;height:40px;animation:sway 4s ease-in-out infinite;}
+  .lys:nth-child(2){animation-delay:.6s;}
+  .lys:nth-child(3){animation-delay:1.2s;}
+  @keyframes sway{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+  .lys span{
+    position:absolute;left:50%;top:50%;width:14px;height:30px;
+    background:var(--violet-clair);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    transform-origin:bottom center;
+  }
+  .lys span:nth-child(1){transform:translate(-50%,-100%) rotate(0deg);}
+  .lys span:nth-child(2){transform:translate(-50%,-100%) rotate(72deg);}
+  .lys span:nth-child(3){transform:translate(-50%,-100%) rotate(144deg);}
+  .lys span:nth-child(4){transform:translate(-50%,-100%) rotate(216deg);}
+  .lys span:nth-child(5){transform:translate(-50%,-100%) rotate(288deg);}
+  .lys .coeur{width:10px;height:10px;background:var(--rose);border-radius:50%;transform:translate(-50%,-50%);}
+
+  .carte{
+    background:rgba(255,255,255,.72);backdrop-filter:blur(6px);
+    border:3px dashed var(--violet-clair);border-radius:24px;
+    padding:24px 22px;margin:18px auto;box-shadow:0 10px 30px rgba(123,44,191,.18);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .carte:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(123,44,191,.28);}
+  .carte p{font-size:1.12rem;line-height:1.6;color:#5a3d7a;font-weight:500;}
+
+  .btn{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--violet),var(--rose));
+    color:#fff;border:none;border-radius:30px;padding:15px 28px;
+    font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;
+    box-shadow:0 6px 18px rgba(123,44,191,.35);transition:transform .15s,box-shadow .15s;
+    margin:8px;
+  }
+  .btn::before{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);transition:left .5s;
+  }
+  .btn:hover{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px rgba(123,44,191,.45);}
+  .btn:hover::before{left:130%;}
+  .btn:active{transform:scale(.96);}
+
+  #message{font-size:1.3rem;font-weight:bold;color:var(--violet);min-height:40px;margin:20px 0;}
+
+  /* bouton "non" qui fuit */
+  .question{margin-top:30px;}
+  .qbtns{position:relative;height:140px;margin-top:14px;}
+  #oui{position:relative;z-index:1;}
+  #non{position:absolute;left:62%;top:0;z-index:20;transition:left .12s ease,top .12s ease;}
+  .secret{display:none;margin-top:24px;animation:pop .5s ease;}
+  @keyframes pop{0%{transform:scale(0);}70%{transform:scale(1.15);}100%{transform:scale(1);}}
+  footer{margin-top:40px;font-size:.85rem;color:var(--rose);}
+
+  .titre-section{font-family:"Pacifico",cursive;font-size:1.6rem;color:var(--violet);margin:34px 0 6px;}
+
+  /* bouton jour/nuit */
+  .toggle{position:fixed;top:14px;right:14px;z-index:50;background:rgba(255,255,255,.8);
+    border:2px solid var(--violet-clair);color:var(--violet);border-radius:30px;
+    padding:8px 16px;font-family:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(4px);}
+  body.nuit{--fond1:#2a1340;--fond2:#3d1a4d;--fond3:#1f0f33;--violet:#e9c6ff;--rose:#ff9ed6;}
+  body.nuit .carte{background:rgba(40,20,60,.6);}
+  body.nuit .carte p{color:#f0e0ff;}
+  body.nuit .titre-section,body.nuit h1,body.nuit #message{color:#f0d6ff;}
+
+  /* bons d'amour */
+  .coupons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px auto;max-width:520px;}
+  .coupon{perspective:800px;height:110px;cursor:pointer;}
+  .coupon-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;}
+  .coupon.flip .coupon-in{transform:rotateY(180deg);}
+  .coupon-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;
+    font-weight:700;box-shadow:0 6px 16px rgba(123,44,191,.2);}
+  .coupon-av{background:linear-gradient(135deg,var(--violet),var(--rose));color:#fff;font-size:1rem;}
+  .coupon-ar{background:#fff;color:#5a3d7a;transform:rotateY(180deg);border:2px dashed var(--violet-clair);font-size:.95rem;}
+
+  /* bouquet de lys */
+  #vase{min-height:70px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;margin:10px auto;max-width:520px;}
+  #vase .lys{animation:pop .4s ease;}
+
+  /* traînee de petales au curseur */
+  .trail{position:fixed;width:14px;height:14px;background:var(--rose);
+    border-radius:50% 0 50% 50%;pointer-events:none;z-index:60;
+    animation:trailFade 1s ease-out forwards;}
+  @keyframes trailFade{0%{opacity:.9;transform:scale(1) rotate(0deg);}
+    100%{opacity:0;transform:scale(.3) translateY(30px) rotate(180deg);}}
+
+  /* roue de la chance */
+  .roue-wrap{position:relative;width:260px;height:260px;margin:14px auto;}
+  .fleche{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;
+    width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;
+    border-top:24px solid var(--violet);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));}
+  .roue{width:260px;height:260px;border-radius:50%;border:8px solid #fff;
+    box-shadow:0 8px 24px rgba(123,44,191,.35);transition:transform 4s cubic-bezier(.17,.67,.3,1);
+    background:conic-gradient(#b15cff 0 60deg,#ff6fb5 60deg 120deg,#c77dff 120deg 180deg,
+      #ff8fc7 180deg 240deg,#9d4edd 240deg 300deg,#ffadd6 300deg 360deg);}
+  .roue-centre{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+    width:46px;height:46px;border-radius:50%;background:#fff;border:4px solid var(--violet-clair);}
+  #resultRoue{font-size:1.15rem;font-weight:700;color:var(--violet);min-height:30px;margin-top:10px;}
+
+  /* quiz */
+  .quiz-q{font-size:1.1rem;font-weight:700;color:#5a3d7a;margin-bottom:12px;}
+  .quiz-opt{display:block;width:100%;margin:8px 0;background:#fff;border:2px solid var(--violet-clair);
+    color:#5a3d7a;border-radius:16px;padding:12px;font-family:inherit;font-weight:600;cursor:pointer;
+    transition:background .15s,color .15s;}
+  .quiz-opt:hover{background:var(--violet-clair);color:#fff;}
+  .quiz-opt.bon{background:#7ad07a;border-color:#5ab85a;color:#fff;}
+  .quiz-opt.mauvais{background:#ff9aa2;border-color:#ff7b85;color:#fff;}
+  #quizScore{font-size:1.2rem;font-weight:700;color:var(--violet);margin-top:8px;}
+
+  /* carte a gratter */
+  .gratter-wrap{position:relative;width:300px;height:150px;margin:14px auto;border-radius:18px;
+    overflow:hidden;box-shadow:0 8px 20px rgba(123,44,191,.25);}
+  .gratter-dessous{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:16px;background:#fff;color:var(--violet);font-weight:700;font-size:1.05rem;}
+  #gratterCanvas{position:absolute;inset:0;cursor:grab;touch-action:none;}
+
+  /* je t'aime final */
+  .final{margin:40px auto 10px;}
+  #jetaime{font-family:"Pacifico",cursive;font-size:2.6rem;color:var(--violet);min-height:60px;
+    text-shadow:2px 2px 0 #fff;}
+  #jetaime .caret{border-right:3px solid var(--rose);animation:blink .7s step-end infinite;}
+  @keyframes blink{50%{border-color:transparent;}}
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="basculeNuit()" id="toggleBtn">Mode nuit</button>
+
+<div class="wrap">
+  <h1>Coucou 3omri</h1>
+  <div class="sous">~ un petit site rien que pour toi ~</div>
+
+  <div class="kitty" title="Cinnamoroll">
+    <div class="oreille g"></div>
+    <div class="oreille d"></div>
+    <div class="tete"></div>
+    <div class="houppette"></div>
+    <div class="oeil g"></div>
+    <div class="oeil d"></div>
+    <div class="joue g"></div>
+    <div class="joue d"></div>
+    <div class="nez"></div>
+    <div class="bouche"></div>
+  </div>
+
+  <div class="fleur-deco">
+    <div class="lys"><span></span><span></span><span></span><span></span><span></span><div class="coeur" style="position:absolute;left:50%;top:50%;"></div></div>
+    <div class="lys"><span></span><span></span><span></span><span></span><span></span><div class="coeur" style="position:absolute;left:50%;top:50%;"></div></div>
+    <div class="lys"><span></span><span></span><span></span><span></span><span></span><div class="coeur" style="position:absolute;left:50%;top:50%;"></div></div>
+  </div>
+
+  <div class="carte">
+    <p>Parce que tu aimes le <b>violet</b>, <b>Cinnamoroll</b> et surtout les <b>lys</b>,
+    je t'ai bricole ce petit coin d'internet juste pour te faire sourire.</p>
+  </div>
+
+  <button class="btn" onclick="motDoux()">Appuie pour un compliment</button>
+  <div id="message"></div>
+
+  <button class="btn" onclick="pluieDeLys()">Fais pleuvoir des petales</button>
+
+  <div class="question">
+    <div class="carte" style="border-color:var(--rose)">
+      <p>Question hyper importante :<br><b>Est-ce que tu es la plus belle ?</b></p>
+    </div>
+    <div class="qbtns">
+      <button class="btn" id="oui" onclick="revele()">OUI evidemment</button>
+      <button class="btn" id="non" onmouseover="fuit()" onclick="fuit()">non...</button>
+    </div>
+  </div>
+
+  <div class="secret" id="secret">
+    <div class="carte" style="border-color:var(--violet)">
+      <p>Bonne reponse !<br>Tu es ma plus jolie fleur, mon petit lys violet prefere.<br>Je t'aime fort.</p>
+    </div>
+  </div>
+
+  <div class="titre-section">Tes bons d'amour</div>
+  <div class="carte"><p>Retourne une carte pour decouvrir ton bon a utiliser quand tu veux.</p></div>
+  <div class="coupons" id="coupons"></div>
+
+  <div class="titre-section">Ton bouquet de lys</div>
+  <div class="carte">
+    <p>Clique pour t'offrir un lys. Construis le plus grand bouquet du monde.</p>
+    <button class="btn" onclick="ajouteLys()">Ajoute un lys</button>
+    <button class="btn" onclick="videVase()" style="background:linear-gradient(135deg,#bbb,#999)">Recommencer</button>
+    <div id="vase"></div>
+  </div>
+
+  <div class="titre-section">La roue de la chance</div>
+  <div class="carte">
+    <p>Tourne la roue pour gagner une petite surprise.</p>
+    <div class="roue-wrap">
+      <div class="fleche"></div>
+      <div class="roue" id="roue"></div>
+      <div class="roue-centre"></div>
+    </div>
+    <button class="btn" onclick="tournerRoue()" id="btnRoue">Tourner la roue</button>
+    <div id="resultRoue"></div>
+  </div>
+
+  <div class="titre-section">Quiz : a quel point tu me connais ?</div>
+  <div class="carte" id="quizCarte" style="border-color:var(--rose)">
+    <div class="quiz-q" id="quizQ"></div>
+    <div id="quizOpts"></div>
+    <div id="quizScore"></div>
+  </div>
+
+  <div class="titre-section">Carte a gratter</div>
+  <div class="carte">
+    <p>Gratte la carte avec ta souris pour decouvrir le message cache.</p>
+    <div class="gratter-wrap">
+      <div class="gratter-dessous" id="gratterMsg">Tu es la plus belle chose qui me soit arrivee.</div>
+      <canvas id="gratterCanvas" width="300" height="150"></canvas>
+    </div>
+  </div>
+
+  <div class="final">
+    <div id="jetaime"></div>
+  </div>
+
+  <footer>Fait avec amour</footer>
+</div>
+
+<script>
+  // pluie de petales en fond (sans emoji)
+  const teintes = ['#ff8fc7','#c77dff','#ffd6ec','#b388ff','#ffadd6'];
+  function semer(){
+    for(let i=0;i<24;i++){
+      const e=document.createElement('div');
+      e.className='petale';
+      e.style.left=Math.random()*100+'vw';
+      e.style.background=teintes[Math.floor(Math.random()*teintes.length)];
+      e.style.animationDuration=(6+Math.random()*8)+'s';
+      e.style.animationDelay=(Math.random()*6)+'s';
+      const t=(10+Math.random()*14);
+      e.style.width=t+'px';e.style.height=t+'px';
+      document.body.appendChild(e);
+    }
+  }
+  semer();
+
+  const compliments = [
+    "Tu es plus belle qu'un champ de lys au printemps.",
+    "Meme Cinnamoroll est jaloux de ton sourire.",
+    "Le violet a ete invente juste pour aller avec toi.",
+    "Tu illumines la piece mieux qu'un bouquet de lys.",
+    "Si t'etais une fleur, t'serais clairement la plus stylee du jardin.",
+    "Officiellement : tu es la 8eme merveille du monde.",
+    "T'es le calin que mon coeur attend toute la journee.",
+    "Spoiler : je t'aime encore plus qu'hier."
+  ];
+  let dernier=-1;
+  function motDoux(){
+    let i;
+    do{ i=Math.floor(Math.random()*compliments.length);}while(i===dernier);
+    dernier=i;
+    document.getElementById('message').textContent=compliments[i];
+  }
+
+  function pluieDeLys(){
+    for(let i=0;i<30;i++){
+      const e=document.createElement('div');
+      e.className='petale';
+      e.style.left=Math.random()*100+'vw';
+      e.style.background=teintes[Math.floor(Math.random()*teintes.length)];
+      e.style.animationDuration=(3+Math.random()*4)+'s';
+      const t=(12+Math.random()*16);
+      e.style.width=t+'px';e.style.height=t+'px';
+      e.style.zIndex=5;
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),8000);
+    }
+  }
+
+  function fuit(){
+    const non=document.getElementById('non');
+    const zone=document.querySelector('.qbtns');
+    const oui=document.getElementById('oui');
+    const zw=zone.clientWidth, zh=zone.clientHeight;
+    const nw=non.offsetWidth, nh=non.offsetHeight;
+    const ow=oui.offsetWidth, oh=oui.offsetHeight;
+    const ox=oui.offsetLeft, oy=oui.offsetTop;
+    let x,y,essais=0;
+    do{
+      x=Math.random()*Math.max(0,zw-nw);
+      y=Math.random()*Math.max(0,zh-nh);
+      essais++;
+    }while(essais<30 && x<ox+ow && x+nw>ox && y<oy+oh && y+nh>oy);
+    non.style.left=x+'px';
+    non.style.top=y+'px';
+  }
+
+  function revele(){
+    document.getElementById('secret').style.display='block';
+    pluieDeLys();
+    document.getElementById('secret').scrollIntoView({behavior:'smooth'});
+  }
+
+  // --- bons d'amour ---
+  const bons = [
+    "Un calin de 10 minutes",
+    "Un petit dej au lit",
+    "Une soiree film au choix",
+    "Un massage des pieds",
+    "Un restaurant en amoureux",
+    "Je fais la vaisselle ce soir"
+  ];
+  function construireCoupons(){
+    const c=document.getElementById('coupons');
+    bons.forEach(b=>{
+      const d=document.createElement('div');
+      d.className='coupon';
+      d.innerHTML='<div class="coupon-in">'
+        +'<div class="coupon-face coupon-av">Bon a retourner</div>'
+        +'<div class="coupon-face coupon-ar">'+b+'</div></div>';
+      d.onclick=()=>d.classList.toggle('flip');
+      c.appendChild(d);
+    });
+  }
+  construireCoupons();
+
+  // --- bouquet de lys ---
+  function unLys(){
+    const d=document.createElement('div');
+    d.className='lys';
+    d.innerHTML='<span></span><span></span><span></span><span></span><span></span>'
+      +'<div class="coeur" style="position:absolute;left:50%;top:50%;"></div>';
+    return d;
+  }
+  function ajouteLys(){
+    document.getElementById('vase').appendChild(unLys());
+  }
+  function videVase(){
+    document.getElementById('vase').innerHTML='';
+  }
+
+  // --- mode jour / nuit ---
+  function basculeNuit(){
+    document.body.classList.toggle('nuit');
+    const n=document.body.classList.contains('nuit');
+    document.getElementById('toggleBtn').textContent=n?'Mode jour':'Mode nuit';
+  }
+
+  // --- traînee de petales au curseur ---
+  let dernierTrail=0;
+  document.addEventListener('mousemove',ev=>{
+    const now=Date.now();
+    if(now-dernierTrail<45) return;
+    dernierTrail=now;
+    const t=document.createElement('div');
+    t.className='trail';
+    t.style.left=(ev.clientX-7)+'px';
+    t.style.top=(ev.clientY-7)+'px';
+    t.style.background=teintes[Math.floor(Math.random()*teintes.length)];
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),1000);
+  });
+
+  // --- roue de la chance ---
+  const prixRoue=[
+    "Un calin geant",
+    "Un compliment surprise : tu es parfaite",
+    "Un bon pour un bisou",
+    "Une soiree en amoureux",
+    "Le droit de choisir le film ce soir",
+    "Un petit cadeau surprise"
+  ];
+  let rotationRoue=0;
+  function tournerRoue(){
+    const btn=document.getElementById('btnRoue');
+    btn.disabled=true;
+    const idx=Math.floor(Math.random()*prixRoue.length);
+    // amene le segment idx sous la fleche (en haut)
+    const tours=5*360;
+    const cible=tours + (360 - (idx*60+30));
+    rotationRoue=cible;
+    document.getElementById('roue').style.transform='rotate('+rotationRoue+'deg)';
+    document.getElementById('resultRoue').textContent='...';
+    setTimeout(()=>{
+      document.getElementById('resultRoue').textContent='Tu gagnes : '+prixRoue[idx];
+      pluieDeLys();
+      btn.disabled=false;
+    },4100);
+  }
+
+  // --- quiz (modifie les questions/reponses ici) ---
+  const quiz=[
+    {q:"Quelle est ma couleur preferee a TOI ?",opts:["Le violet","Le vert","Le gris"],bon:0},
+    {q:"Quel personnage tu adores ?",opts:["Cinnamoroll","Un dinosaure","Personne"],bon:0},
+    {q:"Quelle fleur te fait craquer ?",opts:["Les lys","Les orties","Les cactus"],bon:0},
+    {q:"A quel point je t'aime ?",opts:["Un peu","Beaucoup","A l'infini"],bon:2}
+  ];
+  let quizIdx=0, quizScore=0;
+  function afficherQuestion(){
+    if(quizIdx>=quiz.length){
+      document.getElementById('quizQ').textContent="Resultat : "+quizScore+"/"+quiz.length+" !";
+      document.getElementById('quizOpts').innerHTML='';
+      document.getElementById('quizScore').textContent=
+        quizScore===quiz.length?"Sans faute, tu me connais par coeur. Je t'aime.":"Peu importe le score, je t'aime quand meme.";
+      const r=document.createElement('button');
+      r.className='btn';r.textContent='Recommencer';r.onclick=resetQuiz;
+      document.getElementById('quizOpts').appendChild(r);
+      pluieDeLys();
+      return;
+    }
+    const item=quiz[quizIdx];
+    document.getElementById('quizQ').textContent=(quizIdx+1)+". "+item.q;
+    document.getElementById('quizScore').textContent='';
+    const box=document.getElementById('quizOpts');
+    box.innerHTML='';
+    item.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='quiz-opt';b.textContent=o;
+      b.onclick=()=>repondre(b,i,item.bon);
+      box.appendChild(b);
+    });
+  }
+  function repondre(btn,i,bon){
+    const boutons=document.querySelectorAll('#quizOpts .quiz-opt');
+    boutons.forEach(b=>b.disabled=true);
+    if(i===bon){btn.classList.add('bon');quizScore++;}
+    else{btn.classList.add('mauvais');boutons[bon].classList.add('bon');}
+    setTimeout(()=>{quizIdx++;afficherQuestion();},900);
+  }
+  function resetQuiz(){quizIdx=0;quizScore=0;afficherQuestion();}
+  afficherQuestion();
+
+  // --- carte a gratter ---
+  (function(){
+    const cv=document.getElementById('gratterCanvas');
+    const ctx=cv.getContext('2d');
+    const g=ctx.createLinearGradient(0,0,300,150);
+    g.addColorStop(0,'#b15cff');g.addColorStop(1,'#ff6fb5');
+    ctx.fillStyle=g;ctx.fillRect(0,0,300,150);
+    ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='bold 20px Quicksand,sans-serif';
+    ctx.textAlign='center';ctx.fillText('Gratte-moi !',150,80);
+    ctx.globalCompositeOperation='destination-out';
+    let gratte=false;
+    function pos(e){
+      const r=cv.getBoundingClientRect();
+      const p=e.touches?e.touches[0]:e;
+      return {x:p.clientX-r.left,y:p.clientY-r.top};
+    }
+    function frotter(e){
+      if(!gratte)return;
+      const {x,y}=pos(e);
+      ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.fill();
+      e.preventDefault();
+    }
+    cv.addEventListener('mousedown',()=>gratte=true);
+    window.addEventListener('mouseup',()=>gratte=false);
+    cv.addEventListener('mousemove',frotter);
+    cv.addEventListener('touchstart',e=>{gratte=true;frotter(e);});
+    window.addEventListener('touchend',()=>gratte=false);
+    cv.addEventListener('touchmove',frotter);
+  })();
+
+  // --- "Je t'aime" lettre par lettre ---
+  (function(){
+    const cible=document.getElementById('jetaime');
+    const texte="Je t'aime";
+    let lance=false;
+    function taper(){
+      if(lance)return;lance=true;
+      let i=0;
+      const span=document.createElement('span');
+      cible.appendChild(span);
+      const caret=document.createElement('span');
+      caret.className='caret';caret.innerHTML='&nbsp;';
+      cible.appendChild(caret);
+      const it=setInterval(()=>{
+        span.textContent=texte.slice(0,++i);
+        if(i>=texte.length)clearInterval(it);
+      },220);
+    }
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{if(en.isIntersecting)taper();});
+    },{threshold:.6});
+    obs.observe(cible);
+  })();
+</script>
+</body>
+</html>
